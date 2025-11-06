@@ -1,5 +1,13 @@
 from dataclasses import dataclass
-from enum import StrEnum
+try:
+    from enum import StrEnum  # Python 3.11+
+except ImportError:
+    from enum import Enum
+
+    class StrEnum(str, Enum):
+        """Fallback for Python versions < 3.11"""
+        pass
+
 from typing import Union
 
 from modules.account.types import PhoneNumber

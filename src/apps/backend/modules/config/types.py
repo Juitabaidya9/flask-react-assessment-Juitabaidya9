@@ -1,7 +1,11 @@
 from dataclasses import dataclass
 from typing import TypeVar
+from typing import TypeVar, Union
 
-ConfigType = TypeVar("ConfigType", bound=bool | dict | float | int | list | str)
+ConfigType = TypeVar(
+    "ConfigType",
+    bound=Union[bool, dict, float, int, list, str]
+)
 
 
 @dataclass(frozen=True)

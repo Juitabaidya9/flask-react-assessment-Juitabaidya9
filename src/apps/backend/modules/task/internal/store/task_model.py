@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Union
+
 
 from bson import ObjectId
 
@@ -14,7 +15,7 @@ class TaskModel(BaseModel):
     title: str
     active: bool = True
     created_at: Optional[datetime] = datetime.now()
-    id: Optional[ObjectId | str] = None
+    id: Optional[Union[ObjectId, str]] = None
     updated_at: Optional[datetime] = datetime.now()
 
     @classmethod

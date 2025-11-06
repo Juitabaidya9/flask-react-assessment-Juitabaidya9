@@ -3,6 +3,7 @@ from flask import Flask, jsonify
 from flask.typing import ResponseReturnValue
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
+from modules.comment.rest_api.comment_router import create_comment_router
 
 from bin.blueprints import api_blueprint, img_assets_blueprint, react_blueprint
 from modules.account.rest_api.account_rest_api_server import AccountRestApiServer
@@ -27,7 +28,7 @@ LoggerManager.mount_logger()
 # Run bootstrap tasks
 BootstrapApp().run()
 
-# Connect to Temporal Server
+# Try to connect to Temporal server (skip if not available)
 try:
     ApplicationService.connect_temporal_server()
 
@@ -36,11 +37,12 @@ try:
     ApplicationService.schedule_worker_as_cron(cls=HealthCheckWorker, cron_schedule="*/10 * * * *")
 
 except WorkerClientConnectionError as e:
-    Logger.critical(message=e.message)
+    Logger.critical(message=f"[SKIPPED] Temporal server is not available: {e.message}")
 
+except Exception as e:
+    Logger.critical(message=f"[ERROR] Unexpected issue with Temporal connection: {str(e)}")
 
 # Apply ProxyFix to interpret `X-Forwarded` headers if enabled in configuration
-# Visit: https://flask.palletsprojects.com/en/stable/deploying/proxy_fix/ for more information
 if ConfigService.has_value("is_server_running_behind_proxy") and ConfigService[bool].get_value(
     "is_server_running_behind_proxy"
 ):
@@ -53,6 +55,10 @@ api_blueprint.register_blueprint(authentication_blueprint)
 # Register accounts apis
 account_blueprint = AccountRestApiServer.create()
 api_blueprint.register_blueprint(account_blueprint)
+# Register comment APIs
+comment_blueprint = create_comment_router()
+api_blueprint.register_blueprint(comment_blueprint, url_prefix="/comments")
+
 
 # Register task apis
 task_blueprint = TaskRestApiServer.create()

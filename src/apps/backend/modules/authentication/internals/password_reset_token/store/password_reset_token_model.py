@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Union
+
 
 from bson import ObjectId
 
@@ -10,9 +11,10 @@ from modules.application.base_model import BaseModel
 @dataclass
 class PasswordResetTokenModel(BaseModel):
 
-    account: ObjectId | str
+    account: Union[ObjectId, str]
     expires_at: datetime
-    id: Optional[ObjectId | str]
+    id: Optional[Union[ObjectId, str]]
+
     token: str
 
     is_used: bool = False

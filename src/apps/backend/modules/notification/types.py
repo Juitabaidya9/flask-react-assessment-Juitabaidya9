@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Any, Dict, Optional
+from typing import Dict, Any, Optional, Union
 
 from modules.account.types import PhoneNumber
 
@@ -35,7 +35,7 @@ class SendEmailParams:
     recipient: EmailRecipient
     sender: EmailSender
     template_id: str
-    template_data: Dict[str, Any] | None = None
+    template_data: Optional[Dict[str, Any]] = None
 
 
 @dataclass(frozen=True)

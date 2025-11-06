@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
+from typing import Optional, Union
 
 from bson import ObjectId
 
@@ -13,7 +14,7 @@ class AccountModel(BaseModel):
 
     first_name: str
     hashed_password: str
-    id: Optional[ObjectId | str]
+    id: Optional[Union[ObjectId, str]]
     last_name: str
     phone_number: Optional[PhoneNumber]
     username: str

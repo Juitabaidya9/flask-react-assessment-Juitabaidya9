@@ -1,5 +1,7 @@
 import os
 from typing import Any, Optional, cast
+from typing import Optional, Union
+
 
 from modules.config.internals.config_utils import ConfigUtil
 from modules.config.internals.types import Config
@@ -47,7 +49,7 @@ class CustomEnvConfig:
         return os.getenv(key)
 
     @staticmethod
-    def _parse_value(value: Optional[str], value_format: str) -> int | float | bool | None:
+    def _parse_value(value: Optional[str], value_format: str) -> Union[int, float, bool, None]:
         if value is None:
             return None
 

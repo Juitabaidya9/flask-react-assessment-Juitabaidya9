@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Union
+
 
 from bson import ObjectId
 
@@ -11,7 +12,7 @@ from modules.application.base_model import BaseModel
 @dataclass
 class OTPModel(BaseModel):
     active: bool
-    id: Optional[ObjectId | str]
+    id: Optional[Union[ObjectId, str]]
     otp_code: str
     phone_number: PhoneNumber
     status: str

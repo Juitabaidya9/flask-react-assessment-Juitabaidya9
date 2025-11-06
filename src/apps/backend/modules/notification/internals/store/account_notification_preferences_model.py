@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Union
 
 from bson import ObjectId
 
@@ -10,7 +10,7 @@ from modules.application.base_model import BaseModel
 @dataclass
 class AccountNotificationPreferencesModel(BaseModel):
     account_id: str
-    id: Optional[ObjectId | str] = None
+    id: Optional[Union[ObjectId, str]] = None
     email_enabled: bool = True
     push_enabled: bool = True
     sms_enabled: bool = True
